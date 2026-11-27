@@ -13,8 +13,8 @@ CREATE TEMP TABLE temp_csv_upload (
 	);
 
 --CARGA DE DATA EN TABLA TEMPORAL
-copy temp_csv_upload (col1, col2, col3, col4, col5, col6, col7) FROM '/tmp/PADRONES/SIRCIP/padron_agentes - copia.txt' DELIMITER ',' ENCODING 'UTF8';
-copy temp_csv_upload (col1, col2, col3, col4, col5, col6, col7) FROM 'C:/Users/Public/Documents/SIRCIP/padron_agentes - copia.txt' DELIMITER ',' ENCODING 'UTF8';
+copy temp_csv_upload (col1, col2, col3, col4, col5, col6, col7) FROM '/tmp/PADRONES/SIRCIP/SIRCIP_202612_PadronAgente.txt' DELIMITER ',' ENCODING 'UTF8';
+--copy temp_csv_upload (col1, col2, col3, col4, col5, col6, col7) FROM 'C:/Users/Public/Documents/SIRCIP/padron_agentes - copia.txt' DELIMITER ',' ENCODING 'UTF8';
 
 
 
@@ -27,8 +27,8 @@ SELECT
 	TRIM(col5) as crc,
 	TRIM(col6) as letra_alicuota,
     TRIM(col7) as campo_siete,
-	to_date((SUBSTRING(TRIM('20261101'), 1, 4)||'-'||SUBSTRING(TRIM('20261101'), 5, 2)||'-'||SUBSTRING(TRIM('20261101'), 7, 2)),'yyyy-mm-dd') periodo_desde,
-	to_date((SUBSTRING(TRIM('20261130'), 1, 4)||'-'||SUBSTRING(TRIM('20261130'), 5, 2)||'-'||SUBSTRING(TRIM('20261130'), 7, 2)),'yyyy-mm-dd') periodo_hasta
+	to_date((SUBSTRING(TRIM('20261201'), 1, 4)||'-'||SUBSTRING(TRIM('20261201'), 5, 2)||'-'||SUBSTRING(TRIM('20261201'), 7, 2)),'yyyy-mm-dd') periodo_desde,
+	to_date((SUBSTRING(TRIM('20261231'), 1, 4)||'-'||SUBSTRING(TRIM('20261231'), 5, 2)||'-'||SUBSTRING(TRIM('20261231'), 7, 2)),'yyyy-mm-dd') periodo_hasta
 FROM temp_csv_upload;
 
 
