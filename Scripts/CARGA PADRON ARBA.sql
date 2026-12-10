@@ -16,7 +16,7 @@ CREATE TEMP TABLE temp_percepciones (
 	col10 text
 	);
 
-copy temp_percepciones FROM '/tmp/PADRONES/ARBA/PadronRGSPer112026.TXT' WITH (
+copy temp_percepciones FROM '/tmp/PADRONES/ARBA/PadronRGSPer122026.TXT' WITH (
   FORMAT csv,
   DELIMITER ';',
   HEADER FALSE
@@ -36,7 +36,7 @@ CREATE TEMP TABLE temp_retenciones (
 	col10 text
 	);
 
-copy temp_retenciones FROM '/tmp/PADRONES/ARBA/PadronRGSRet112026.TXT' WITH (
+copy temp_retenciones FROM '/tmp/PADRONES/ARBA/PadronRGSRet122026.TXT' WITH (
   FORMAT csv,
   DELIMITER ';',
   HEADER FALSE
