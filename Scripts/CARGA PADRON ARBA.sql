@@ -51,6 +51,6 @@ SELECT
 	TRIM(COALESCE(temp_percepciones.col5,temp_retenciones.col5)) as razon_social,
     REPLACE(TRIM(COALESCE(temp_percepciones.col9,null)), ',', '.')::numeric percepcion,
 	REPLACE(TRIM(COALESCE(temp_retenciones.col9,null)), ',', '.')::numeric retencion,
-	to_date((SUBSTRING(TRIM('20261101'), 1, 4)||'-'||SUBSTRING(TRIM('20261101'), 5, 2)||'-'||SUBSTRING(TRIM('20261101'), 7, 2)),'yyyy-mm-dd') periodo_desde,
-	to_date((SUBSTRING(TRIM('20261130'), 1, 4)||'-'||SUBSTRING(TRIM('20261130'), 5, 2)||'-'||SUBSTRING(TRIM('20261130'), 7, 2)),'yyyy-mm-dd') periodo_hasta
+	to_date((SUBSTRING(TRIM('20261201'), 1, 4)||'-'||SUBSTRING(TRIM('20261201'), 5, 2)||'-'||SUBSTRING(TRIM('20261201'), 7, 2)),'yyyy-mm-dd') periodo_desde,
+	to_date((SUBSTRING(TRIM('20261231'), 1, 4)||'-'||SUBSTRING(TRIM('20261231'), 5, 2)||'-'||SUBSTRING(TRIM('20261231'), 7, 2)),'yyyy-mm-dd') periodo_hasta
 FROM temp_percepciones full join temp_retenciones on temp_percepciones.col5 = temp_retenciones.col5
