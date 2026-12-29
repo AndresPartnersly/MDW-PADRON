@@ -16,7 +16,7 @@ CREATE TEMP TABLE temp_percepciones (
 	col10 text
 	);
 
-copy temp_percepciones FROM '/tmp/PADRONES/ARBA/PadronRGSPer122026.TXT' WITH (
+copy temp_percepciones FROM '/tmp/PADRONES/ARBA/PadronRGSPer012027.TXT' WITH (
   FORMAT csv,
   DELIMITER ';',
   HEADER FALSE
@@ -36,7 +36,7 @@ CREATE TEMP TABLE temp_retenciones (
 	col10 text
 	);
 
-copy temp_retenciones FROM '/tmp/PADRONES/ARBA/PadronRGSRet122026.TXT' WITH (
+copy temp_retenciones FROM '/tmp/PADRONES/ARBA/PadronRGSRet012027.TXT' WITH (
   FORMAT csv,
   DELIMITER ';',
   HEADER FALSE
@@ -51,6 +51,6 @@ SELECT
 	TRIM(COALESCE(temp_percepciones.col5,temp_retenciones.col5)) as razon_social,
     REPLACE(TRIM(COALESCE(temp_percepciones.col9,null)), ',', '.')::numeric percepcion,
 	REPLACE(TRIM(COALESCE(temp_retenciones.col9,null)), ',', '.')::numeric retencion,
-	to_date((SUBSTRING(TRIM('20261201'), 1, 4)||'-'||SUBSTRING(TRIM('20261201'), 5, 2)||'-'||SUBSTRING(TRIM('20261201'), 7, 2)),'yyyy-mm-dd') periodo_desde,
-	to_date((SUBSTRING(TRIM('20261231'), 1, 4)||'-'||SUBSTRING(TRIM('20261231'), 5, 2)||'-'||SUBSTRING(TRIM('20261231'), 7, 2)),'yyyy-mm-dd') periodo_hasta
+	to_date((SUBSTRING(TRIM('20270101'), 1, 4)||'-'||SUBSTRING(TRIM('20270101'), 5, 2)||'-'||SUBSTRING(TRIM('20270101'), 7, 2)),'yyyy-mm-dd') periodo_desde,
+	to_date((SUBSTRING(TRIM('20270131'), 1, 4)||'-'||SUBSTRING(TRIM('20270131'), 5, 2)||'-'||SUBSTRING(TRIM('20270131'), 7, 2)),'yyyy-mm-dd') periodo_hasta
 FROM temp_percepciones full join temp_retenciones on temp_percepciones.col5 = temp_retenciones.col5
